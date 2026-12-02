@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fffaf1">
+    <meta name="description"
+        content="SaralPadh turns difficult English textbook paragraphs into clear, everyday lessons.">
+    <title>SaralPadh — Learn Without Language Barriers</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="SaralPadh home">
+                <span class="brand-icon" aria-hidden="true">स</span>
+                <span>SaralPadh</span>
+            </a>
+            <span class="header-tagline">Understand more. Memorise less.</span>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+
+        <section class="hero" aria-labelledby="main-heading">
+            <div class="hero-label">
+                <span class="hero-label-dot" aria-hidden="true"></span>
+                LEARNING MADE SIMPLE
+            </div>
+
+            <h1 id="main-heading">
+                Turn confusing English textbooks into
+                <span>clear, everyday lessons.</span>
+            </h1>
+
+            <p class="hero-description">
+                Paste a difficult paragraph from your textbook. SaralPadh will
+                explain it in language you understand, using relatable examples
+                from everyday life.
+            </p>
+        </section>
+
+        <section class="input-card" aria-labelledby="input-heading">
+            <div class="section-heading">
+                <div>
+                    <span class="step-label">STEP 01</span>
+                    <h2 id="input-heading">What are you studying today?</h2>
+                </div>
+                <span class="free-badge">Free to try</span>
+            </div>
+
+            <div class="sample-area">
+                <p class="field-label">Not sure what to enter? Try an example:</p>
+
+                <div class="sample-buttons" aria-label="Example textbook paragraphs">
+                    <button type="button" class="sample-button" data-sample="biology">
+                        <span aria-hidden="true">🧬</span>
+                        Sample: Biology (Osmosis)
+                    </button>
+
+                    <button type="button" class="sample-button" data-sample="physics">
+                        <span aria-hidden="true">⚡</span>
+                        Sample: Physics (Voltage)
+                    </button>
+
+                    <button type="button" class="sample-button" data-sample="economics">
+                        <span aria-hidden="true">📈</span>
+                        Sample: Economics (Inflation)
+                    </button>
+                </div>
+            </div>
+
+            <form id="lessonForm">
+                <div class="form-group">
+                    <label class="field-label" for="textbookText">
+                        Paste your textbook paragraph
+                    </label>
+
+                    <textarea id="textbookText" name="textbookText"
+                        placeholder="Paste a difficult English paragraph here...
+
+Example: Osmosis is the spontaneous movement of solvent molecules through a selectively permeable membrane from a region of lower solute concentration to a region of higher solute concentration..."
+                        minlength="20" maxlength="12000" required></textarea>
+
+                    <div class="textarea-footer">
+                        <span>Tip: One paragraph at a time gives the clearest explanation.</span>
+                        <span id="characterCount" aria-live="polite">0 / 12,000</span>
+                    </div>
+                </div>
+
+                <div class="form-group language-group">
+                    <label class="field-label" for="language">
+                        Choose your explanation language
+                    </label>
+
+                    <select id="language" name="language">
+                        <option value="Simple English">Simple English</option>
+                        <option value="Hinglish">Hinglish</option>
+                        <option value="Hindi">Hindi</option>
+                    </select>
+
+                    <p class="language-help">
+                        Choose the language in which you feel most comfortable learning.
+                    </p>
+                </div>
+
+                <button type="submit" id="simplifyButton" class="primary-button">
+                    <span id="buttonText">Simplify Lesson</span>
+
+                    <span id="buttonSpinner" class="spinner" aria-hidden="true" hidden></span>
+
+                    <span aria-hidden="true" id="buttonArrow">→</span>
+                </button>
+            </form>
+
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <!-- Simplified lesson results -->
+        <section id="resultsSection" class="results-section" aria-labelledby="resultsHeading" hidden>
+            <div class="results-heading">
+                <div>
+                    <span class="step-label">STEP 02</span>
+                    <h2 id="resultsHeading">Your lesson, made simple.</h2>
+                    <p class="results-description">
+                        Read, listen, understand, and test yourself.
+                    </p>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" id="listenButton" class="secondary-button">
+                    <span aria-hidden="true">🔊</span>
+                    Listen (Read Aloud)
+                </button>
+
+                <button type="button" id="copyButton" class="secondary-button">
+                    <span aria-hidden="true">📋</span>
+                    Copy Summary
+                </button>
+            </div>
+
+            <div class="results-grid">
+
+                <!-- Breakdown -->
+                <article class="result-card breakdown-card">
+                    <div class="result-card-heading">
+                        <span class="result-icon" aria-hidden="true">💡</span>
+                        <div>
+                            <span class="card-kicker">UNDERSTAND</span>
+                            <h3>Concept Breakdown</h3>
+                        </div>
+                    </div>
+
+                    <ul id="breakdownList" class="breakdown-list"></ul>
+                </article>
+
+                <!-- Analogy -->
+                <article class="result-card analogy-card">
+                    <div class="result-card-heading">
+                        <span class="result-icon" aria-hidden="true">🏏</span>
+                        <div>
+                            <span class="card-kicker">RELATE</span>
+                            <h3>Everyday Life Analogy</h3>
+                        </div>
+                    </div>
+
+                    <p id="analogyText" class="analogy-text"></p>
+                </article>
+
+                <!-- Glossary -->
+                <article class="result-card glossary-card">
+                    <div class="result-card-heading">
+                        <span class="result-icon" aria-hidden="true">📖</span>
+                        <div>
+                            <span class="card-kicker">LEARN WORDS</span>
+                            <h3>Difficult Words</h3>
+                        </div>
+                    </div>
+
+                    <dl id="glossaryList" class="glossary-list"></dl>
+                </article>
+
+                <!-- Quiz -->
+                <article class="result-card quiz-card">
+                    <div class="result-card-heading">
+                        <span class="result-icon" aria-hidden="true">🎯</span>
+                        <div>
+                            <span class="card-kicker">TEST YOURSELF</span>
+                            <h3>Quick Quiz</h3>
+                        </div>
+                    </div>
+
+                    <p class="quiz-instruction">
+                        Try answering each question before revealing the answer.
+                    </p>
+
+                    <div id="quizList" class="quiz-list"></div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Recent lessons -->
+        <section id="recentSection" class="recent-section" aria-labelledby="recentHeading">
+            <div class="recent-heading">
+                <div>
+                    <span class="step-label">YOUR LEARNING JOURNEY</span>
+                    <h2 id="recentHeading">Recent Lessons</h2>
+                    <p class="results-description">
+                        Your five most recently simplified lessons are saved on this device.
+                    </p>
+                </div>
+            </div>
+
+            <div id="recentList" class="recent-list">
+                <p class="empty-recent">
+                    Your simplified lessons will appear here.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="footer-brand" href="#">SaralPadh</a>
+            <p>Made for students. Built for understanding.</p>
+            <p class="footer-note">
+                Your learning history stays in your browser's local storage.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>
